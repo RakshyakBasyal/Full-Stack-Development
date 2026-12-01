@@ -1,0 +1,540 @@
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f8;
+    color: #303846;
+    line-height: 1.6;
+}
+
+
+/* Header */
+
+.site-header {
+    background-color: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    color: #253858;
+    font-size: 26px;
+}
+
+.logo span {
+    color: #3478c5;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #46546a;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #3478c5;
+}
+
+
+/* Welcome Section */
+
+.welcome {
+    background-color: #eaf1f8;
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #3478c5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome h2 {
+    font-size: 38px;
+    color: #253858;
+    margin-bottom: 15px;
+}
+
+.welcome > p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #586579;
+}
+
+.primary-link {
+    display: inline-block;
+    background-color: #3478c5;
+    color: white;
+    text-decoration: none;
+    padding: 11px 24px;
+    border-radius: 5px;
+}
+
+.primary-link:hover {
+    background-color: #245b98;
+}
+
+
+/* Main Content and Sidebar */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+    padding: 45px 7%;
+    align-items: start;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.full-content {
+    padding: 0 7% 45px;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+
+/* Section Headings */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: 25px;
+    color: #253858;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #778294;
+    font-size: 14px;
+}
+
+
+/* Course Cards - CSS Grid */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background-color: white;
+    border: 1px solid #e8eaee;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-2px);
+}
+
+.course-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.course-card .card-content {
+    padding: 18px;
+}
+
+.course-card h3 {
+    color: #253858;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.course-card p {
+    color: #55637a;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+
+/* Course Difficulty Labels */
+
+.difficulty {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.beginner {
+    background-color: #e4f5e9;
+    color: #278348;
+}
+
+.intermediate {
+    background-color: #fff1d6;
+    color: #a56b0b;
+}
+
+
+/* Learning Resource Cards - CSS Grid */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.resource-card {
+    background-color: white;
+    border: 1px solid #e8eaee;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-2px);
+}
+
+.resource-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    color: #253858;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.card-content p {
+    color: #55637a;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card-content a {
+    color: #3478c5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-content a:hover {
+    text-decoration: underline;
+}
+
+
+/* Multimedia */
+
+.media-section {
+    margin-top: 45px;
+}
+
+.media-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.media-card {
+    flex: 1 1 250px;
+    min-width: 0;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #e8eaee;
+    border-radius: 7px;
+}
+
+.media-card h3 {
+    color: #253858;
+    margin-bottom: 8px;
+}
+
+.media-card p {
+    font-size: 15px;
+    color: #55637a;
+    margin-bottom: 15px;
+}
+
+.media-card video {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    display: block;
+    border-radius: 5px;
+}
+
+.media-card audio {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px 0;
+}
+
+.media-card .media-caption {
+    font-size: 12px;
+    color: #8993a2;
+    margin-bottom: 0;
+    margin-top: 10px;
+
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-box {
+    background-color: white;
+    border: 1px solid #e8eaee;
+    border-radius: 7px;
+    padding: 20px;
+}
+
+.sidebar-box h2 {
+    color: #253858;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.sidebar-box article {
+    border-bottom: 1px solid #edf0f3;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-box article:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.sidebar-box h3 {
+    font-size: 15px;
+    color: #3478c5;
+    margin-bottom: 5px;
+}
+
+.sidebar-box p,
+.sidebar-box li {
+    color: #687386;
+    font-size: 13px;
+}
+
+.sidebar-box ul {
+    padding-left: 18px;
+}
+
+.sidebar-box li {
+    margin-bottom: 9px;
+}
+
+.sidebar-box a {
+    color: #3478c5;
+    text-decoration: none;
+}
+
+.sidebar-box a:hover {
+    text-decoration: underline;
+}
+
+
+/* About Section */
+
+.about-section {
+    background-color: #ffffff;
+    padding: 40px 10%;
+    text-align: center;
+    border-top: 1px solid #e8eaee;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 10px auto 0;
+    color: #687386;
+}
+
+
+/* Footer */
+
+.site-footer {
+    background-color: #253858;
+    color: #dce4ef;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+.site-footer p + p {
+    margin-top: 5px;
+    color: #aab8cb;
+}
+
+
+/* Tablet Responsive Design */
+
+@media screen and (max-width: 900px) {
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resource-grid,
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 5%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .welcome {
+        padding: 55px 6%;
+    }
+
+    .welcome h2 {
+        font-size: 29px;
+    }
+
+    .content-layout {
+        padding: 30px 5%;
+    }
+
+    .full-content {
+        padding: 0 5% 30px;
+    }
+
+    .resource-grid,
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-card img,
+    .course-card img {
+        height: 200px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .media-grid {
+        flex-direction: column;
+    }
+
+    .about-section {
+        padding: 30px 6%;
+    }
+
+}
+
+
+/* Week 2 PHP Features */
+.course-duration {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background-color: #edf2f7;
+    color: #46546a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.php-feature {
+    margin-top: 35px;
+}
+
+.php-feature h2 {
+    color: #253858;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.summary-list {
+    background-color: #ffffff;
+    border: 1px solid #e8eaee;
+    border-radius: 7px;
+    padding: 18px 18px 18px 40px;
+    color: #55637a;
+}
+
+.summary-list li {
+    margin-bottom: 7px;
+}
+
+.summary-list li:last-child {
+    margin-bottom: 0;
+}
+
+.total-weeks {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background-color: #eaf1f8;
+    border-radius: 7px;
+    color: #253858;
+    font-weight: bold;
+}
