@@ -7,7 +7,7 @@ $featuredCourses = [
         "description" => "Learn HTML, CSS and JavaScript to create modern and responsive websites.",
         "image" => "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20221222184908/web-development1.png",
         "alt" => "Web Development",
-        "category" => ["Level" => "Beginner", "Length" => 6]
+        "category" => ["Level" => "Intermediate", "Length" => 6]
     ],
     [
         "title" => "Python Programming",
