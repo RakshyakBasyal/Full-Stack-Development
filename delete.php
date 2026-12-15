@@ -31,6 +31,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt->execute(['id' => $id]);
 
+        // Delete the uploaded image after database deletion
+        if (!empty($course['ImageURL'])) {
+
+            $path = __DIR__ . '/uploads/' . basename($course['ImageURL']);
+
+            if (is_file($path)) {
+                unlink($path);
+            }
+        }
+
         header('Location: index.php');
         exit;
 

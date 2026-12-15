@@ -1,3 +1,4 @@
+
 <?php
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
@@ -106,9 +107,18 @@ $beginnerCourses = getCoursesByLevel($rows, 'Beginner');
                             <article class="course-card">
 
                                 <?php if (!empty($row['ImageURL'])): ?>
+
+                                    <?php
+                                    $imageSrc = str_starts_with($row['ImageURL'], 'http://')
+                                        || str_starts_with($row['ImageURL'], 'https://')
+                                        ? $row['ImageURL']
+                                        : 'uploads/' . basename($row['ImageURL']);
+                                    ?>
+
                                     <img
-                                        src="<?= htmlspecialchars($row['ImageURL']) ?>"
+                                        src="<?= htmlspecialchars($imageSrc) ?>"
                                         alt="<?= htmlspecialchars($row['ImageAlt'] ?? '') ?>">
+
                                 <?php endif; ?>
 
 
@@ -160,22 +170,31 @@ $beginnerCourses = getCoursesByLevel($rows, 'Beginner');
 
                             <article class="course-card">
 
-                                <?php if (!empty($course["ImageURL"])): ?>
+                                <?php if (!empty($course['ImageURL'])): ?>
+
+                                    <?php
+                                    $imageSrc = str_starts_with($course['ImageURL'], 'http://')
+                                        || str_starts_with($course['ImageURL'], 'https://')
+                                        ? $course['ImageURL']
+                                        : 'uploads/' . basename($course['ImageURL']);
+                                    ?>
+
                                     <img
-                                        src="<?= htmlspecialchars($course["ImageURL"]) ?>"
-                                        alt="<?= htmlspecialchars($course["ImageAlt"] ?? '') ?>">
+                                        src="<?= htmlspecialchars($imageSrc) ?>"
+                                        alt="<?= htmlspecialchars($course['ImageAlt'] ?? '') ?>">
+
                                 <?php endif; ?>
 
                                 <section class="card-content">
 
-                                    <h3><?= htmlspecialchars($course["CourseName"]) ?></h3>
+                                    <h3><?= htmlspecialchars($course['CourseName']) ?></h3>
 
-                                    <p><?= htmlspecialchars($course["Description"] ?? '') ?></p>
+                                    <p><?= htmlspecialchars($course['Description'] ?? '') ?></p>
 
                                     <span class="difficulty beginner">Beginner</span>
 
                                     <span class="course-duration">
-                                        <?= htmlspecialchars(formatDuration($course["DurationWeeks"] ?? 0)) ?>
+                                        <?= htmlspecialchars(formatDuration($course['DurationWeeks'] ?? 0)) ?>
                                     </span>
 
                                 </section>
