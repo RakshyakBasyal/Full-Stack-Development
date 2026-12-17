@@ -204,6 +204,10 @@ section {
     background-color: #fff1d6;
     color: #a56b0b;
 }
+.advanced{
+    background-color: #0c14b4;
+    color: #ffffff;
+}
 
 
 /* Learning Resource Cards - CSS Grid */
@@ -636,4 +640,125 @@ section {
 
 .course-actions .delete-btn:hover {
     background-color: #f7d5d5;
+}
+
+
+/* Course Search and Filter */
+.course-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 25px;
+    padding: 18px;
+    background: #f5f7fa;
+    border: 1px solid #dfe4ea;
+    border-radius: 8px;
+}
+
+.course-search-form input[type="search"],
+.course-search-form select {
+    padding: 11px 14px;
+    border: 1px solid #cbd2da;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #282828;
+    background: #ffffff;
+    outline: none;
+}
+
+.course-search-form input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.course-search-form select {
+    min-width: 160px;
+    cursor: pointer;
+}
+
+.course-search-form input:focus,
+.course-search-form select:focus {
+    border-color: #1f4e79;
+    box-shadow: 0 0 0 2px rgba(31, 78, 121, 0.12);
+}
+
+.course-search-form button {
+    padding: 11px 22px;
+    background: #1f4e79;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.course-search-form button:hover {
+    background: #163a5c;
+}
+
+.course-search-form a {
+    color: #1f4e79;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px;
+}
+
+.course-search-form a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .course-search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .course-search-form input[type="search"],
+    .course-search-form select,
+    .course-search-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .course-search-form a {
+        text-align: center;
+    }
+}
+
+
+/* Course Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 9px 14px;
+    color: #1f4e79;
+    background: #ffffff;
+    border: 1px solid #d7dce2;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.pagination a:hover {
+    background: #ddebf7;
+    border-color: #1f4e79;
+}
+
+.pagination a.active {
+    background: #1f4e79;
+    color: #ffffff;
+    border-color: #1f4e79;
 }

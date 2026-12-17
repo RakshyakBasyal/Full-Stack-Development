@@ -1,21 +1,92 @@
-
 <?php
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
-$stmt = $pdo->prepare(
-    'SELECT CourseID, CourseName, Description, ImageURL, ImageAlt, Level, DurationWeeks
+// Get search, filter and page values
+$search = trim($_GET['q'] ?? '');
+$filter = trim($_GET['filter'] ?? '');
+$page = max(1, (int) ($_GET['page'] ?? 1));
+
+$perPage = 4;
+
+// Build search and filter conditions
+$where = [];
+$params = [];
+
+if ($search !== '') {
+    $where[] = 'm.CourseName LIKE :search';
+    $params['search'] = '%' . $search . '%';
+}
+
+if ($filter !== '') {
+    $where[] = 'm.Level = :filter';
+    $params['filter'] = $filter;
+}
+
+$whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+
+$fromSql = ' FROM Courses m';
+
+// Count matching courses
+$count = $pdo->prepare(
+    'SELECT COUNT(*)' . $fromSql . $whereSql
+);
+
+$count->execute($params);
+
+$totalRecords = (int) $count->fetchColumn();
+
+// Calculate pagination
+$totalPages = max(1, (int) ceil($totalRecords / $perPage));
+
+$page = min($page, $totalPages);
+
+$offset = ($page - 1) * $perPage;
+
+// Fetch courses for the current page
+$sql = 'SELECT m.CourseID, m.CourseName, m.Description,
+               m.ImageURL, m.ImageAlt, m.Level, m.DurationWeeks'
+    . $fromSql . $whereSql
+    . ' ORDER BY m.CourseID DESC LIMIT :limit OFFSET :offset';
+
+$stmt = $pdo->prepare($sql);
+
+foreach ($params as $key => $value) {
+    $stmt->bindValue(':' . $key, $value);
+}
+
+$stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+$stmt->execute();
+
+$rows = $stmt->fetchAll();
+
+// Get available course levels for the filter dropdown
+$levelStmt = $pdo->query(
+    "SELECT DISTINCT Level
+     FROM Courses
+     WHERE Level IS NOT NULL AND Level <> ''
+     ORDER BY Level"
+);
+
+$levels = $levelStmt->fetchAll(PDO::FETCH_COLUMN);
+
+// Preserve the existing course summary and beginner course features
+$allStmt = $pdo->query(
+    'SELECT CourseID, CourseName, Description, ImageURL,
+            ImageAlt, Level, DurationWeeks
      FROM Courses
      ORDER BY CourseID DESC'
 );
 
-$stmt->execute();
-$rows = $stmt->fetchAll();
+$allRows = $allStmt->fetchAll();
 
-$courseSummaries = getCourseSummaries($rows);
-$totalWeeks = getTotalWeeks($rows);
-$beginnerCourses = getCoursesByLevel($rows, 'Beginner');
+$courseSummaries = getCourseSummaries($allRows);
+$totalWeeks = getTotalWeeks($allRows);
+$beginnerCourses = getCoursesByLevel($allRows, 'Beginner');
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -93,6 +164,36 @@ $beginnerCourses = getCoursesByLevel($rows, 'Beginner');
 
                         <p>Explore our courses and start building new skills.</p>
 
+                        <form method="get" action="index.php" class="course-search-form">
+
+                            <input
+                                type="search"
+                                name="q"
+                                placeholder="Search courses..."
+                                value="<?= htmlspecialchars($search) ?>">
+
+                            <select name="filter">
+
+                                <option value="">All Levels</option>
+
+                                <?php foreach ($levels as $courseLevel): ?>
+
+                                    <option value="<?= htmlspecialchars($courseLevel) ?>"
+                                        <?= $filter === $courseLevel ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($courseLevel) ?>
+                                    </option>
+
+                                <?php endforeach; ?>
+
+                            </select>
+
+                            <button type="submit">Search</button>
+
+                            <a href="index.php">Reset</a>
+
+                        </form>
+
+
                     </header>
 
 
@@ -155,6 +256,49 @@ $beginnerCourses = getCoursesByLevel($rows, 'Beginner');
                         <?php endforeach; ?>
 
                     </section>
+
+                    <?php if ($totalPages > 1): ?>
+
+                        <nav class="pagination" aria-label="Course pages">
+
+                            <?php if ($page > 1): ?>
+                                <a href="?<?= htmlspecialchars(http_build_query([
+                                                'q' => $search,
+                                                'filter' => $filter,
+                                                'page' => $page - 1
+                                            ])) ?>">
+                                    Previous
+                                </a>
+                            <?php endif; ?>
+
+                            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+
+                                <a
+                                    href="?<?= htmlspecialchars(http_build_query([
+                                                'q' => $search,
+                                                'filter' => $filter,
+                                                'page' => $i
+                                            ])) ?>"
+                                    class="<?= $i === $page ? 'active' : '' ?>">
+                                    <?= $i ?>
+                                </a>
+
+                            <?php endfor; ?>
+
+                            <?php if ($page < $totalPages): ?>
+                                <a href="?<?= htmlspecialchars(http_build_query([
+                                                'q' => $search,
+                                                'filter' => $filter,
+                                                'page' => $page + 1
+                                            ])) ?>">
+                                    Next
+                                </a>
+                            <?php endif; ?>
+
+                        </nav>
+
+                    <?php endif; ?>
+
 
                 </section>
 
